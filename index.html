@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#203D32">
+  <meta name="description" content="Una pequeña Navidad hecha con amor.">
+  <title>Nuestra Navidad · XmasG</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="js/memories.js"></script>
+  <script defer src="js/snow.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="garland" aria-hidden="true"><div class="wire"></div><div id="lights"></div></div>
+  <main>
+    <section class="tree-section" id="arbol" aria-labelledby="tree-title">
+      <div class="intro">
+        <div class="date"><span></span> DICIEMBRE 2026 <span></span></div>
+        <h1 id="tree-title">Nuestra<br><em>Navidad.</em></h1>
+        <p class="dedication">Para mi persona favorita, con todo mi amor.</p>
+        <p class="instruction">Toca las esferas del árbol. En cada una guardé un pedacito de nosotros.</p>
+        <div class="progress-wrap">
+          <div class="progress-label"><span>Recuerdos descubiertos</span><strong id="count">0 / 16</strong></div>
+          <progress id="progress" max="16" value="0" aria-label="Recuerdos descubiertos"></progress>
+          <p id="progress-note" aria-live="polite">Descúbrelos todos para abrir mi carta.</p>
+        </div>
+        <a class="button primary" id="letter-link" href="#carta">Mi carta para ti <span aria-hidden="true">♡</span></a>
+      </div>
+      <div class="scene">
+        <div class="scene-glow"></div>
+        <span aria-hidden="true" class="sparkle sparkle-one">✧</span><span aria-hidden="true" class="sparkle sparkle-two">✦</span><span aria-hidden="true" class="sparkle sparkle-three">✧</span>
+        <div class="snow-ground"></div>
+        <div class="tree" id="tree">
+          <img src="img/xmasTree.webp" alt="Árbol ilustrado con esferas de Navidad" width="499" height="1018" draggable="false">
+          <button class="tree-star" id="tree-star" type="button" aria-label="Estrella del árbol: abrir carta" title="La carta se desbloquea al descubrir todas las esferas"></button>
+          <div id="ornaments"></div>
+        </div>
+        <img class="decoration decoration--star" src="img/estrellita.webp" width="291" height="300" alt="">
+        <img class="decoration decoration--heart" src="img/heart.webp" width="300" height="266" alt="">
+        <img class="decoration decoration--penguin" src="img/pinguino.webp" width="297" height="300" alt="">
+        <img class="decoration decoration--gift" src="img/gift.webp" width="300" height="279" alt="">
+        <button class="character seal" type="button" data-message="¡Un abrazo de foca para ti!" aria-label="Toca la foca para recibir un abrazo">
+          <img src="img/foca.webp" alt="" draggable="false">
+        </button>
+        <button class="character otter" type="button" data-message="Tú y yo, siempre juntitos ♡" aria-label="Toca la nutria para descubrir un mensaje">
+          <img src="img/nutria.png" alt="" draggable="false">
+        </button>
+        <span class="scene-note">✧ Hecho especialmente para ti ✧</span>
+      </div>
+    </section>
+    <section class="letter-section" id="carta" aria-labelledby="letter-title">
+      <div class="letter-intro">
+        <span class="divider-star" aria-hidden="true">✧</span>
+        <h2 id="letter-title">Una carta <em>para ti.</em></h2>
+        <p id="letter-status">Hay algo que quiero decirte esta Navidad.</p>
+      </div>
+      <div class="letter-stage">
+        <button id="envelope" class="envelope" type="button" aria-label="Abrir la carta" aria-expanded="false" aria-controls="letter-paper" disabled>
+          <span class="envelope-back"></span>
+          <span class="envelope-insert">Para ti, mi amor ♡</span>
+          <span class="envelope-front"></span>
+          <span class="envelope-flap"></span>
+          <span class="wax">♡</span>
+          <span class="envelope-caption">Con todo mi amor</span>
+        </button>
+        <img class="purin" src="img/pompompurin.webp" alt="Pompompurin con decoración navideña">
+        <button id="open-letter" class="button primary" type="button" aria-controls="letter-paper" aria-expanded="false" disabled>Descubre las esferas primero</button>
+        <div class="letter-decorations" aria-hidden="true">
+          <img class="decoration decoration--fir" src="img/arbolito-2.webp" width="248" height="300" alt="" loading="lazy">
+          <img class="decoration decoration--gingerbread" src="img/muneco-de-galleta.webp" width="253" height="300" alt="" loading="lazy">
+          <img class="decoration decoration--bear" src="img/osito.webp" width="214" height="300" alt="" loading="lazy">
+        </div>
+      </div>
+      <article class="paper" id="letter-paper" hidden>
+        <div class="paper-border">
+          <span class="paper-top">25 · 12 · 2026</span>
+          <h3 id="letter-greeting"></h3>
+          <div id="letter-text"></div>
+          <p class="signature" id="letter-signature"></p>
+          <div class="photos" id="letter-photos"></div>
+          <button class="button secondary" id="close-letter" type="button">Guardar la carta</button>
+        </div>
+      </article>
+      <a class="back-to-tree" href="#arbol">↑ Volver al árbol</a>
+    </section>
+  </main>
+  <footer>Una pequeña Navidad hecha con amor. ♡</footer>
+  <dialog id="memory-dialog" aria-labelledby="memory-title">
+    <div class="memory-card">
+      <button class="close" id="close-memory" type="button" aria-label="Cerrar recuerdo">×</button>
+      <span class="memory-decoration" aria-hidden="true">✦</span>
+      <h2 id="memory-title"></h2>
+      <div id="memory-content"></div>
+      <button class="button primary" id="next-memory" type="button">Seguir descubriendo ♡</button>
+    </div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
