@@ -13,3 +13,7 @@ El progreso no se comparte entre dispositivos o navegadores. Si el almacenamient
 - js/main.js
 - js/snow.js
 - img/
+
+## Enlace web
+
+https://jefroks.github.io/navidad2026/
